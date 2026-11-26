@@ -41,9 +41,9 @@ if __name__ == "__main__":
     mcp.run()
 ```
 
-Your server now has your tools and our four tools. Run it as you run any FastMCP server, for example `fastmcp run server.py`.
+Your server now has your tools and our four tools. Run your server as you run any FastMCP server, for example `fastmcp run server.py`.
 
-To add only some of our tools, add them one by one:
+To add a few of our tools, add each tool by name:
 
 ```python
 from fastmcp_datacircle import datacircle_tools
@@ -53,15 +53,15 @@ for tool in datacircle_tools():
         mcp.add_tool(tool)
 ```
 
-## Run our server on its own
+## Run our server
 
-The package comes with a server that has the four tools. It runs on stdio:
+The package comes with a server with four tools. The server runs on stdio:
 
 ```bash
 uvx fastmcp-datacircle
 ```
 
-To add it to an MCP client, put this in the client's config:
+To add our server to an MCP client, put this in the client's config:
 
 ```json
 {
@@ -80,7 +80,7 @@ To call a tool from your terminal with the FastMCP CLI (FastMCP 3 or later):
 fastmcp call --command "uvx fastmcp-datacircle" --target datacircle_best_plans --input-json '{"slug": "email-finder", "limit": 3}'
 ```
 
-You can also mount our server on yours:
+Mount our server on your server:
 
 ```python
 from fastmcp import FastMCP
@@ -111,7 +111,7 @@ Each plan comes with a rank, provider, plan, score, price per 1,000 (`perThousan
 
 You can give a provider's name in place of a slug. The tool turns `Bright Data` into `bright-data`.
 
-For an unknown slug, the tool raises a `DatacircleError` with the API's error message. `DatacircleError` is a FastMCP `ToolError`, so the client gets the error message even when your server hides error details. The error message for an unknown API slug lists every valid slug. The client can then pick a valid slug and call the tool again. Each tool's schema gives the range of each number, and the tool checks each value before the API call. A number out of range gets an error and no API call.
+For an unknown slug, the tool raises a `DatacircleError` with the API's error message. `DatacircleError` is a FastMCP `ToolError`. The client gets the error message even with your server set to hide error details. The error message for an unknown API slug lists every valid slug. The client can then pick a valid slug and call the tool again. Each tool's schema gives the range of each number. The tool checks each value before the API call. For a number out of range, the tool raises an error and skips the API call.
 
 ## Network
 
@@ -122,6 +122,6 @@ Each tool makes one HTTPS GET request to https://api.datacircle.dev/v1 and no ot
 - Datacircle: https://datacircle.dev
 - The API: https://datacircle.dev/api
 - The API's spec: https://api.datacircle.dev/v1/openapi.json
-- What each key means: https://datacircle.dev/fields
+- Meaning of each key: https://datacircle.dev/fields
 
 MIT license.

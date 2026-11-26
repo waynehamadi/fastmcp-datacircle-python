@@ -15,7 +15,7 @@ from fastmcp_datacircle.tools import (
     datacircle_tools,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "DatacircleError",
     "add_datacircle_tools",
